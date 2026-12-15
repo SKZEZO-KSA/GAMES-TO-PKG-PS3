@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a1527">
+<title>GAMES TO PKG PS3</title>
+<link rel="stylesheet" href="./style.css">
+<header><a href="./" class="brand"><span class="logo">◉</span> GAMES TO PKG PS3</a><label class="language-picker" dir="ltr"><span lang="en">Language</span><select id="language" dir="ltr" aria-label="Language"><option lang="ar" value="ar">العربية</option><option lang="en" value="en" selected>English</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option><option lang="es" value="es">Español</option><option lang="it" value="it">Italiano</option><option lang="pt" value="pt">Português</option><option lang="ru" value="ru">Русский</option><option lang="ja" value="ja">日本語</option></select></label></header>
+<main>
+  <section class="intro"><h1 data-k="heading"></h1></section>
+  <section class="drop" id="drop">
+    <div class="disc" aria-hidden="true">◎</div><h2 data-k="drop"></h2>
+    <div class="formats">
+      <div><strong data-k="discs"></strong> <bdi dir="ltr">ISO · BIN · CUE · IMG · PS3CONFIG</bdi></div>
+      <div><strong>Retro</strong> <bdi dir="ltr">NES · FDS · SFC · SMC · GB · GBC · GBA · MD · GEN · SMS · GG · A26 · PCE · NGP · NGC · VB · WS · WSC · ZIP (Arcade) · WAD · PAK</bdi></div>
+      <div><strong data-k="read"></strong> <bdi dir="ltr">PKG · PBP · NDS</bdi></div>
+    </div>
+    <label class="button"><span data-k="choose"></span><input id="files" type="file" multiple></label>
+  </section>
+  <div id="queue" class="queue" aria-label="Files"></div>
+  <p id="status" role="status"></p>
+  <section id="result" hidden>
+    <div class="resulthead"><div id="art"></div><div><dl id="facts"></dl></div></div>
+    <div class="game-preview" dir="ltr">
+      <canvas id="wave" width="1280" height="720" aria-hidden="true"></canvas>
+      <div id="preview-scene"></div>
+      <time id="preview-time" aria-hidden="true"></time>
+      <div class="categories" aria-hidden="true"><span>♫</span><span>▤</span><span class="pad">🎮</span><span>◎</span><span>✧</span><span>▦</span></div>
+      <div id="preview-icon" aria-hidden="true"></div>
+      <h2 id="title" dir="auto" hidden></h2>
+      <label id="title-editor"><span data-k="editTitle"></span><input id="display-title" type="text" dir="auto" maxlength="128" autocomplete="off"></label>
+    </div>
+    <form id="unified-form" hidden>
+      <div class="build-grid">
+        <label><span>ICON0</span><input name="icon" type="file" accept="image/png,image/jpeg,image/webp"></label>
+        <label><span>PIC1</span><input name="background" type="file" accept="image/png,image/jpeg,image/webp"></label>
+      </div>
+
+
+
+<div class="actions">
+        <button type="button" id="batch" hidden data-u="batch"></button>
+        <button type="submit" id="unified-start" class="primary" data-u="start"></button>
+        <button type="button" id="unified-cancel" hidden data-u="cancel"></button>
+        <a class="button" id="unified-download" hidden data-u="download"></a>
+        <button type="button" id="unified-discard" hidden data-u="discard"></button>
+        <button type="button" id="unified-folder" hidden data-u="folder"></button>
+      </div>
+      <progress id="unified-progress" max="1" value="0" hidden></progress>
+      <p id="unified-status" role="status"></p>
+    </form>
+    <div id="batch-results" class="actions"></div>
+    <div class="actions" id="actions"></div>
+    <details id="contents" hidden><summary data-k="contents"></summary><input id="search" type="search"><div class="entries" id="entries"></div></details>
+  </section>
+</main>
+<footer class="credit" dir="ltr">Developed by SKZEZO</footer>
+<script type="module" src="./app.mjs"></script>
+<script type="module" src="./unified.mjs"></script>
+</html>

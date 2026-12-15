@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a1527">
+<title>GAMES TO PKG PS3</title>
+<link rel="stylesheet" href="./style.css">
+<header><a href="./" class="brand"><span class="logo">◉</span> GAMES TO PKG PS3</a><label class="language-picker" dir="ltr"><span lang="en">Language</span><select id="language" dir="ltr" aria-label="Language"><option lang="ar" value="ar">العربية</option><option lang="en" value="en" selected>English</option><option lang="fr" value="fr">Français</option><option lang="de" value="de">Deutsch</option><option lang="es" value="es">Español</option><option lang="it" value="it">Italiano</option><option lang="pt" value="pt">Português</option><option lang="ru" value="ru">Русский</option><option lang="ja" value="ja">日本語</option></select></label></header>
+<main>
+  <section class="intro"><h1 data-k="heading"></h1></section>
+  <section class="drop" id="drop">
+    <div class="disc" aria-hidden="true">◎</div><h2 data-k="drop"></h2>
+    <div class="formats">
+      <div><strong data-k="discs"></strong> <bdi dir="ltr">ISO · BIN · CUE · IMG</bdi></div>
+      <div><strong>Retro</strong> <bdi dir="ltr">NES · FDS · SFC · SMC · GB · GBC · GBA · MD · GEN · SMS · GG · A26 · PCE · NGP · NGC · VB · WS · WSC · ZIP (Arcade) · WAD · PAK</bdi></div>
+      <div><strong data-k="read"></strong> <bdi dir="ltr">PKG · PBP · NDS</bdi></div>
+    </div>
+    <label class="button"><span data-k="choose"></span><input id="files" type="file" multiple></label>
+  </section>
+  <div id="queue" class="queue" aria-label="Files"></div>
+  <p id="status" role="status"></p>
+  <section id="result" hidden>
+    <div class="resulthead"><div id="art"></div><div><dl id="facts"></dl></div></div>
+    <div class="game-preview" dir="ltr">
+      <canvas id="wave" width="1280" height="720" aria-hidden="true"></canvas>
+      <div id="preview-scene"></div>
+      <time id="preview-time" aria-hidden="true"></time>
+      <div class="categories" aria-hidden="true"><span>♫</span><span>▤</span><span class="pad">🎮</span><span>◎</span><span>✧</span><span>▦</span></div>
+      <div id="preview-icon" aria-hidden="true"></div>
+      <h2 id="title" dir="auto" hidden></h2>
+      <label id="title-editor"><span data-k="editTitle"></span><input id="display-title" type="text" dir="auto" maxlength="128" autocomplete="off"></label>
+    </div>
+    <div class="actions" id="actions"></div>
+    <details id="contents" hidden><summary data-k="contents"></summary><input id="search" type="search"><div class="entries" id="entries"></div></details>
+  </section>
+  <details id="builder" class="converter">
+    <summary data-build="heading"></summary>
+    <form id="build-form">
+      <div class="build-grid">
+        <label><span data-build="image"></span><input name="disc" type="file" accept=".iso,.bin,.img"></label>
+        <label><span data-build="title"></span><input name="title" dir="auto" maxlength="128"></label>
+        <label><span data-build="config"></span><input name="config" type="file" accept=".enc,.config,.bin"></label>
+        <label class="check"><input name="lookup" type="checkbox"><span data-build="lookup"></span></label>
+        <label><span data-build="icon"></span><input name="icon" type="file" accept="image/png"></label>
+        <label><span data-build="background"></span><input name="background" type="file" accept="image/png"></label>
+        <label class="check"><input name="removeIcon" type="checkbox"><span data-build="removeIcon"></span></label>
+        <label class="check"><input name="removeBackground" type="checkbox"><span data-build="removeBackground"></span></label>
+      </div>
+      <details class="advanced">
+        <summary data-build="advanced"></summary>
+        <div class="build-grid">
+          <label><span data-build="template"></span><input name="template" type="file" accept=".pkg"></label>
+          <label><span data-build="key"></span><input name="license" type="file" accept=".key,.bin"></label>
+        </div>
+      </details>
+      <p id="build-selected"></p>
+      <div class="actions">
+        <button id="build-start" class="primary" type="submit" data-build="start"></button>
+        <button id="build-cancel" type="button" hidden data-build="cancel"></button>
+        <a id="build-download" class="button" hidden data-build="download"></a>
+        <button id="build-discard" type="button" hidden data-build="discard"></button>
+      </div>
+      <progress id="build-progress" value="0" max="1" hidden></progress>
+      <p id="build-status" role="status"></p>
+    </form>
+  </details>
+  
+  <details id="ps1-builder" class="converter">
+    <summary data-ps1="heading"></summary>
+    <p id="ps1-explanation" data-ps1="unavailable"></p>
+    <form id="ps1-form" hidden>
+      <div class="build-grid">
+        <label><span data-ps1="files"></span><input name="discs" type="file" accept=".cue,.bin,.img,.iso,.wav,.sbi,.nes,.fds,.sfc,.smc,.gb,.gbc,.gba,.md,.gen,.sms,.gg,.a26" multiple></label>
+        <label><span data-ps1="secret"></span><input name="secret" type="password" autocomplete="off" maxlength="48"></label>
+        <label><span data-k="editTitle"></span><input name="title" maxlength="128" dir="auto"></label>
+        <label><span data-ps1="patch"></span><input name="patch" type="file" accept=".ppf,.ips,.bps"></label>
+        <label><span data-ps1="config"></span><input name="config" type="file" accept=".config,.enc,.bin"></label>
+        <label class="check"><input name="allowUnchecked" type="checkbox"><span data-ps1="allowUnchecked"></span></label>
+        <label><span data-ps1="icon"></span><input name="icon" type="file" accept="image/png,image/jpeg"></label>
+        <label><span data-ps1="background"></span><input name="background" type="file" accept="image/png,image/jpeg"></label>
+        <label class="check"><input name="removeIcon" type="checkbox"><span data-ps1="removeIcon"></span></label>
+        <label class="check"><input name="removeBackground" type="checkbox"><span data-ps1="removeBackground"></span></label>
+      </div>
+      <div class="actions">
+        <button id="ps1-start" class="primary" type="submit" data-ps1="start"></button>
+        <button id="ps1-cancel" type="button" hidden data-ps1="cancel"></button>
+        <a id="ps1-download" class="button" hidden data-ps1="download"></a>
+        <button id="ps1-discard" type="button" hidden data-ps1="discard"></button>
+      </div>
+      <progress id="ps1-progress" hidden></progress>
+      <p id="ps1-status" role="status"></p>
+      <details id="ps1-debug" hidden><summary data-ps1="log"></summary><pre id="ps1-log" dir="ltr"></pre></details>
+    </form>
+  </details>
+  <details id="retro-builder" class="converter">
+    <summary data-retro="heading"></summary>
+    <form id="retro-form">
+      <div class="build-grid">
+        <label><span data-retro="rom"></span><input type="file" name="rom" accept=".nes,.sfc,.smc,.gb,.gbc,.gba,.md,.gen,.a26,.fds,.sms,.gg"></label>
+        <label><span data-retro="launcher"></span><input type="file" name="launcher" accept=".bin"></label>
+        <label><span data-k="editTitle"></span><input name="title" maxlength="128" dir="auto"></label>
+        <label><span data-retro="patch"></span><input type="file" name="patch" accept=".ips,.bps"></label>
+        <label><span>ICON0 · PNG</span><input type="file" name="icon" accept="image/png"></label>
+        <label><span>PIC1 · PNG</span><input type="file" name="background" accept="image/png"></label>
+      </div>
+      
+      <div class="actions"><button type="submit" class="primary" data-retro="start"></button><a id="retro-download" class="button" hidden data-retro="download"></a></div>
+      <p id="retro-status" role="status"></p>
+    </form>
+  </details>
+</main>
+<script type="module" src="./app.mjs"></script>
+<script type="module" src="./convert-ui.mjs"></script>
+<script type="module" src="./ps1-ui.mjs"></script>
+<script type="module" src="./retro-ui.mjs"></script>
+
+</html>

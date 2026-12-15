@@ -1,0 +1,12 @@
+node_modules/
+bin/
+obj/
+.vs/
+.vscode/
+__pycache__/
+*.tmp
+*.log
+.env
+.env.*
+Thumbs.db
+Desktop.ini

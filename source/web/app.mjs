@@ -24,6 +24,10 @@ function queue() {
   }
 }
 function render() {
+  for(const [key,slot] of [["icon","ICON0"],["background","PIC1"]]){
+    const label=$(key+"-filename");
+    if(label)label.textContent=artwork[slot]?.name||t("emptyArt");
+  }
   for(const u of urls) URL.revokeObjectURL(u);
   urls=[];
   $("result").hidden=!info;

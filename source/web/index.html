@@ -12,8 +12,8 @@
     <div class="disc" aria-hidden="true">◎</div><h2 data-k="drop"></h2>
     <div class="formats">
       <div><strong data-k="discs"></strong> <bdi dir="ltr">ISO · BIN · CUE · IMG · PS3CONFIG</bdi></div>
-      <div><strong>Retro</strong> <bdi dir="ltr">NES · FDS · SFC · SMC · GB · GBC · GBA · MD · GEN · SMS · GG · A26 · PCE · NGP · NGC · VB · WS · WSC · ZIP (Arcade) · WAD · PAK</bdi></div>
-      <div><strong data-k="read"></strong> <bdi dir="ltr">PKG · PBP · NDS</bdi></div>
+      <div><strong>Retro</strong> <bdi dir="ltr">NDS · NES · FDS · SFC · SMC · GB · GBC · GBA · MD · GEN · SMS · GG · A26 · PCE · NGP · NGC · VB · WS · WSC · ZIP (Arcade) · WAD · PAK</bdi></div>
+      <div><strong data-k="read"></strong> <bdi dir="ltr">PKG · PBP</bdi></div>
     </div>
     <label class="button"><span data-k="choose"></span><input id="files" type="file" multiple></label>
   </section>
@@ -32,8 +32,8 @@
     </div>
     <form id="unified-form" hidden>
       <div class="build-grid">
-        <label><span>ICON0</span><input name="icon" type="file" accept="image/png,image/jpeg,image/webp"></label>
-        <label><span>PIC1</span><input name="background" type="file" accept="image/png,image/jpeg,image/webp"></label>
+        <label><span>ICON0</span><span class="filepick"><span data-k="browseArt"></span><bdi id="icon-filename"></bdi></span><input class="art-input" name="icon" type="file" accept="image/png,image/jpeg,image/webp"></label>
+        <label><span>PIC1</span><span class="filepick"><span data-k="browseArt"></span><bdi id="background-filename"></bdi></span><input class="art-input" name="background" type="file" accept="image/png,image/jpeg,image/webp"></label>
       </div>
 
 

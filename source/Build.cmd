@@ -17,5 +17,7 @@ for %%F in (Start.cmd Start-Web.cmd Install-PS1-Engine.cmd Setup.ps1 LICENSE-NOT
   copy /y "%~dp0%%F" "dist-desktop\%%F" >nul
   if errorlevel 1 exit /b 1
 )
+node Build-Web.mjs dist-desktop\GAMES-TO-PKG-PS3.html
+if errorlevel 1 exit /b 1
 exit /b 0
 

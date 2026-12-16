@@ -9,10 +9,27 @@ internal static class Program
     [STAThread]
     static int Main(string[] args)
     {
-        if (args.Length == 0 || args.Length == 1 && File.Exists(args[0]))
+        if (args.Length == 0)
+        {
+            var page = Path.Combine(AppContext.BaseDirectory, "GAMES-TO-PKG-PS3.html");
+            if (File.Exists(page))
+            {
+                var url = new Uri(page).AbsoluteUri;
+                foreach (var root in new[]{Environment.SpecialFolder.ProgramFilesX86, Environment.SpecialFolder.ProgramFiles, Environment.SpecialFolder.LocalApplicationData})
+                {
+                    var edge = Path.Combine(Environment.GetFolderPath(root), "Microsoft", "Edge", "Application", "msedge.exe");
+                    if (!File.Exists(edge)) continue;
+                    Process.Start(new ProcessStartInfo(edge) { ArgumentList = { "--app=" + url } });
+                    return 0;
+                }
+                Process.Start(new ProcessStartInfo(url) { UseShellExecute=true });
+                return 0;
+            }
+        }
+        if (args.Length == 0 || args is ["--classic"] || args.Length == 1 && File.Exists(args[0]))
         {
             ApplicationConfiguration.Initialize();
-            Application.Run(new Studio(args.FirstOrDefault()));
+            Application.Run(new Studio(args is ["--classic"] ? null : args.FirstOrDefault()));
             return 0;
         }
         Console.OutputEncoding = Encoding.UTF8;
@@ -133,13 +150,13 @@ internal sealed class Studio : Form
         RightToLeft=arabic?RightToLeft.Yes:RightToLeft.No;
         RightToLeftLayout=arabic;
         details.RightToLeft=RightToLeft.No;
-        language.Text="Language Â· "+L("English","Ø§Ù„Ø¹Ø±Ø¨ÙŠØ©");
-        open.Text=L("ÙØªØ­ Ù…Ù„Ù","Open file");
-        settings.Text=L("Ø§Ù„Ø®ÙŠØ§Ø±Ø§Øª","Options");
-        convert.Text=L("Ø¥Ù†Ø´Ø§Ø¡ PKG","Build PKG");
-        retro.Text=L("ØªØµØ¯ÙŠØ± Ù…Ø´ØºÙ‘Ù„ RetroXMB","Export RetroXMB launcher");
-        titleLabel.Text=L("Ø§Ø³Ù… Ø§Ù„Ù„Ø¹Ø¨Ø© ÙÙŠ Ù‚Ø§Ø¦Ù…Ø© PS3","Game title on the PS3");
-        name.Text=selected==null?L("Ø£Ø³Ù‚Ø· Ù‚Ø±ØµÙ‹Ø§ Ø£Ùˆ Ø­Ø²Ù…Ø©","Drop a disc or package"):Path.GetFileName(selected);
+        language.Text="Language · "+L("English","ÇáÚÑÈíÉ");
+        open.Text=L("İÊÍ ãáİ","Open file");
+        settings.Text=L("ÇáÎíÇÑÇÊ","Options");
+        convert.Text=L("ÅäÔÇÁ PKG","Build PKG");
+        retro.Text=L("ÊÕÏíÑ ãÔÛøá RetroXMB","Export RetroXMB launcher");
+        titleLabel.Text=L("ÇÓã ÇááÚÈÉ İí ŞÇÆãÉ PS3","Game title on the PS3");
+        name.Text=selected==null?L("ÃÓŞØ ŞÑÕğÇ Ãæ ÍÒãÉ","Drop a disc or package"):Path.GetFileName(selected);
     }
     internal static IEnumerable<SfoField> Fields(Pkg pkg)
     {
@@ -193,13 +210,13 @@ internal sealed class Studio : Form
             else if(RetroLauncher.ReadRom(path) is { } rom)
             {
                 displayTitle.Text=rom.Title;
-                details.Lines=[rom.Platform,L("Ø§Ù„Ù†Ø³Ø®Ø©","Version")+"  "+(rom.Version??L("ØºÙŠØ± Ù…Ø³Ø¬Ù‘Ù„Ø©","Not recorded"))];
+                details.Lines=[rom.Platform,L("ÇáäÓÎÉ","Version")+"  "+(rom.Version??L("ÛíÑ ãÓÌøáÉ","Not recorded"))];
             }
             else
             {
-                if(Path.GetExtension(path).ToLowerInvariant() is not (".iso" or ".bin" or ".cue" or ".img")){ details.Text=L("ØºÙŠØ± Ù…Ø¯Ø¹ÙˆÙ…","Unsupported"); return; }
+                if(Path.GetExtension(path).ToLowerInvariant() is not (".iso" or ".bin" or ".cue" or ".img")){ details.Text=L("ÛíÑ ãÏÚæã","Unsupported"); return; }
                 var disc=Disc.Open(path);
-                details.Lines=[disc.Platform, L("Ø§Ù„Ù…Ø¹Ø±Ù‘Ù","Disc ID")+"  "+disc.Serial, L("Ø§Ù„Ø¥ØµØ¯Ø§Ø±","Disc version")+"  "+(string.IsNullOrWhiteSpace(disc.Version)?L("ØºÙŠØ± Ù…Ø³Ø¬Ù‘Ù„Ø© ÙÙŠ Ø§Ù„Ù…Ù„Ù","Not recorded in this file"):disc.Version)];
+                details.Lines=[disc.Platform, L("ÇáãÚÑøİ","Disc ID")+"  "+disc.Serial, L("ÇáÅÕÏÇÑ","Disc version")+"  "+(string.IsNullOrWhiteSpace(disc.Version)?L("ÛíÑ ãÓÌøáÉ İí Çáãáİ","Not recorded in this file"):disc.Version)];
             }
         }
         catch(Exception error) { details.AppendText(error.Message); }
@@ -213,22 +230,22 @@ internal sealed class Studio : Form
         {
             int row=grid.RowCount++;
             var box=new TextBox { Text=value??"",Dock=DockStyle.Fill,RightToLeft=RightToLeft.No };
-            var browse=new Button { Text=L("Ø§Ø®ØªÙŠØ§Ø±","Browse"),AutoSize=true };
+            var browse=new Button { Text=L("ÇÎÊíÇÑ","Browse"),AutoSize=true };
             browse.Click+=(_,_)=>{
                 if(folder) { using var f=new FolderBrowserDialog();if(f.ShowDialog(d)==DialogResult.OK)box.Text=f.SelectedPath; }
                 else { using var f=new OpenFileDialog();if(f.ShowDialog(d)==DialogResult.OK)box.Text=f.FileName; }
             };
             grid.Controls.Add(new Label {Text=label,AutoSize=true},0,row);grid.Controls.Add(box,1,row);grid.Controls.Add(browse,2,row);return box;
         }
-        var p=Add(L("Ù…Ø¬Ù„Ø¯ Project","Project folder"),project,true);
+        var p=Add(L("ãÌáÏ Project","Project folder"),project,true);
         var engine=Add("pop-fe (.exe / .py)",pop,false);
-        var db=Add(L("Ù‚Ø§Ø¹Ø¯Ø© CONFIG","CONFIG database"),configDb,true);
-        var cfg=Add(L("CONFIG Ù…Ø´ÙÙ‘Ø± ÙŠØ¯ÙˆÙŠ","Manual encrypted CONFIG"),config,false);
+        var db=Add(L("ŞÇÚÏÉ CONFIG","CONFIG database"),configDb,true);
+        var cfg=Add(L("CONFIG ãÔİøÑ íÏæí","Manual encrypted CONFIG"),config,false);
         var i=Add("ICON0",iconPath,false);var b=Add("PIC1",backgroundPath,false);
-        var ri=new CheckBox {Text=L("Ø§Ø­Ø°Ù Ø§Ù„Ø£ÙŠÙ‚ÙˆÙ†Ø©","Remove icon"),Checked=removeIcon,AutoSize=true};
-        var rb=new CheckBox {Text=L("Ø§Ø­Ø°Ù Ø§Ù„Ø®Ù„ÙÙŠØ©","Remove background"),Checked=removeBackground,AutoSize=true};
+        var ri=new CheckBox {Text=L("ÇÍĞİ ÇáÃíŞæäÉ","Remove icon"),Checked=removeIcon,AutoSize=true};
+        var rb=new CheckBox {Text=L("ÇÍĞİ ÇáÎáİíÉ","Remove background"),Checked=removeBackground,AutoSize=true};
         grid.Controls.Add(ri,1,grid.RowCount++);grid.Controls.Add(rb,1,grid.RowCount++);
-        var save=new Button {Text=L("Ø­ÙØ¸","Save"),DialogResult=DialogResult.OK,AutoSize=true};
+        var save=new Button {Text=L("ÍİÙ","Save"),DialogResult=DialogResult.OK,AutoSize=true};
         grid.Controls.Add(save,1,grid.RowCount++);d.Controls.Add(grid);d.AcceptButton=save;
         Dark(d);
         if(d.ShowDialog(this)!=DialogResult.OK)return;

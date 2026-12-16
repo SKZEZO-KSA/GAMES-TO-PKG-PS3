@@ -1,3 +1,4 @@
+import {createHash} from "node:crypto";
 import {readFile,writeFile,readdir} from "node:fs/promises";
 import {resolve} from "node:path";
 
@@ -13,8 +14,14 @@ for(const id of files){
 }
 const cores=(await readdir(new URL("./web/vendor/cores/",import.meta.url))).filter(name=>name.endsWith(".SELF")&&!name.startsWith("mednafen_psx_")).map(name=>"vendor/cores/"+name);
 if(cores.length!==23)throw Error("Incomplete core bundle");
-const assets=Object.fromEntries(await Promise.all(["vendor/atracdenc.js","ps3lzrc.wasm","pkg-crypto.wasm","vendor/RetroXMB-Launcher.BIN","vendor/prboom.wad",...cores]
+const assets=Object.fromEntries(await Promise.all(["vendor/SalsaDS.BIN","vendor/atracdenc.js","ps3lzrc.wasm","pkg-crypto.wasm","vendor/RetroXMB-Launcher.BIN","vendor/prboom.wad",...cores]
   .map(async name=>[name,(await readFile(new URL("./web/"+name,import.meta.url))).toString("base64")])));
+// Universal NU launcher verified on PS3 with multiple NDS games by SKZEZO.
+const approvedNds="897fe5d2ca86f1d5cd271907836c0b2f0b97994a5970060fa8daf601085dbf00";
+const ndsHash=createHash("sha256").update(assets["vendor/SalsaDS.BIN"],"base64").digest("hex");
+if(ndsHash!==approvedNds || Object.keys(assets).some(k=>/^vendor\/NT[A-Z]{2}\d{5}\.BIN$/.test(k)) ||
+   code.some(module=>module.includes("loadDirect") || module.includes("vendor/NTGY82681") || module.includes("vendor/NTXU98852")))
+  throw Error("Unexpected NDS launcher. Verify the universal build before updating the approved hash.");
 const script='const modules=Object.create(null);\nglobalThis.ps3Assets='+JSON.stringify(assets)+";\n"+code.join("\n");
 const html=(await read("index.html")).replace('href="./"','href="#"')
   .replace('<link rel="stylesheet" href="./style.css">',"<style>"+await read("style.css")+"</style>")

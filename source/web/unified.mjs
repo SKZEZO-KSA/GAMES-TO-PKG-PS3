@@ -1,6 +1,6 @@
 import {supportsPop,buildPop} from "./pop.mjs";
 import {message} from "./languages.mjs";
-import {getArtwork,artChoices} from "./cover-urls.mjs";
+import {decodeArtwork,getArtwork,artChoices} from "./cover-urls.mjs";
 import {prepareRetroSelf} from "./retro-self.mjs";
 import {discTitles} from "./titles.mjs";
 import {pkg,cue,inspect} from "./core.mjs";
@@ -32,7 +32,7 @@ const field=name=>form.elements.namedItem(name);
 let selection, controller, resultFiles, downloadUrl, directory;
 function modeOf({platform,core,entries,fields}) {
   if(platform==="PS3 PKG"&&fields?.CATEGORY==="GD"&&entries?.some(e=>e.name==="USRDIR/PSXISO/game.bin"))return "repair";
-  return platform==="PSP"?"psp":platform==="PS2"?"ps2":platform==="PS1"?"ps1":core?"retro":null;
+  return platform==="Nintendo DS"?"nds":platform==="PSP"?"psp":platform==="PS2"?"ps2":platform==="PS1"?"ps1":core?"retro":null;
 }
 function usePop(info,file,files=[]){
  const sbi=file?.name.replace(/\.[^.]+$/,".sbi").toLowerCase();
@@ -72,7 +72,7 @@ async function picture(file,width,height){
   if(file.size>12*1024**2)throw Error(t("art"));
   let bitmap;
   try{
-    bitmap=await createImageBitmap(file);
+    bitmap=await decodeArtwork(file);
     if(!bitmap.width || !bitmap.height || bitmap.width*bitmap.height>40*1024**2)throw Error(t("art"));
     const canvas=document.createElement("canvas");
     canvas.width=width;canvas.height=height;
@@ -80,7 +80,7 @@ async function picture(file,width,height){
     const w=Math.round(bitmap.width*scale),h=Math.round(bitmap.height*scale);
     canvas.getContext("2d").drawImage(bitmap,(width-w)/2,(height-h)/2,w,h);
     return await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error(t("art"))),"image/png"));
-  }finally{bitmap?.close();}
+  }finally{bitmap?.close?.();}
 }
 function ps2Image({file,result}){
   if(!result.groups)return file;
@@ -195,6 +195,13 @@ async function convert(chosen,title,signal,status,meter,customIcon,customBackgro
       expectedConfig=prepared.list.get('USRDIR/CONFIG');
       output=await makePs2Pkg(options,prepared,crypt,null,job.output,{signal,progress});
       expected=null;
+    }else if(chosen.mode==="nds"){
+      const boot=new Blob([await asset("vendor/SalsaDS.BIN",signal)]);
+      job=await storage(chosen.file.size+boot.size,false,{directory});
+      try{
+        const data=await buildDiscData(chosen,title,art,crypt,job.output,{signal,progress},boot);
+        output=data.pkg;expected=data.id;
+      }catch(e){if(e.message==="dsError")throw Error(t("dsError"));throw e;}
     }else if(chosen.mode==="psp"){
       const size=chosen.result.groups?.reduce((sum,g)=>sum+g.file.size,0)??chosen.file.size;
       job=await storage(size,false,{directory});
@@ -238,6 +245,8 @@ async function convert(chosen,title,signal,status,meter,customIcon,customBackgro
         }
       }
       if(check.entries.some(e=>e.name.startsWith("USRDIR/PSXISO/"))||check.fields.BOOTABLE!==1||check.fields.CATEGORY!=="1P"||!find("USRDIR/CONTENT/EBOOT.PBP")||!find("USRDIR/ISO.BIN.DAT")||!find("USRDIR/ISO.BIN.EDAT"))throw Error("PS1 Classics");
+    }else if(chosen.mode==="nds"){
+      if(check.fields.CATEGORY!=="HG"||check.fields.BOOTABLE!==1||find("USRDIR/game.nds")?.size!==chosen.file.size||!find("USRDIR/EBOOT.BIN"))throw Error("SalsaDS PKG");
     }else if(chosen.mode==="retro"){
       const config=find("USRDIR/retroarch.cfg");
       const cfg=new TextDecoder().decode(await check.readEntry(config));

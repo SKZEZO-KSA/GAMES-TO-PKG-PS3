@@ -38,7 +38,7 @@ const types={
   pce:["PC Engine","mednafen_pce_fast"],ngp:["Neo Geo Pocket","mednafen_ngp"],
   ngc:["Neo Geo Pocket Color","mednafen_ngp"],vb:["Virtual Boy","mednafen_vb"],
   ws:["WonderSwan","mednafen_wswan"],wsc:["WonderSwan Color","mednafen_wswan"],
-  a26:["Atari 2600","stella2014"],nds:["Nintendo DS",null]
+  a26:["Atari 2600","stella2014"],nds:["Nintendo DS","salsads"]
 };
 const enc=new TextEncoder(), dec=new TextDecoder("windows-1252");
 const view=b=>new DataView(b.buffer,b.byteOffset,b.byteLength);

@@ -1,3 +1,57 @@
+# GAMES TO PKG PS3 • Developed by SKZEZO
+
+## Licensing and redistribution
+
+This inventory records known credits. No blanket redistribution license is granted for the collection. Original project code has no new license assigned here. Third-party terms continue to apply. A source link or hash is not permission to republish.
+
+## Nintendo DS
+
+[SalsaDS v0.0.5](https://github.com/ricowp81/SalsaDS/releases/tag/v0.0.5), copyright ricowp81, GPL-2.0-or-later. rsxkit and spukit use MIT. Modified 2026-12-16 for launching game.nds beside the installed executable. The modified launcher remains under GPL-2.0-or-later. Experimental, independent of upstream. No DS firmware or commercial ROM supplied.
+The clean source includes upstream/SalsaDS/7573890.zip, LICENSE, adapt.py and package.cmd. Upstream package SHA-256 030991e19add9726d6fb35159fe92ec0caf768651d182135ae8a0f86f9564440. Extract the upstream EBOOT as a PPU ELF, run python adapt.py original.elf direct.elf, then package.cmd direct.elf SalsaDS.BIN from a configured scetool directory. Adaptation only accepts the exact upstream ELF. See upstream Makefile and README for the original build. Supply corresponding source with binary distributions. The shared NDS launcher reads the NU title ID from process metadata or the launch path, logs the path and opens USRDIR/game.nds. No per-game launchers. L3 + R3 toggles statistics. L2 changes layout. R2 controls touch. Saves may share a game code.
+
+## Additional material
+
+- RetroXMB templates, prboom.wad, PS1 launcher/data, PS2 template, configuration files, keys and embedded artwork require separate rights checks. No Sony or Nintendo license is implied. External tools and user-selected games remain under their own terms.
+- Windows uses installed Edge or the default browser and .NET 10. See [Microsoft Edge terms](https://www.microsoft.com/edge/terms) and [.NET notices](https://github.com/dotnet/runtime/blob/main/THIRD-PARTY-NOTICES.TXT). Node.js is a build dependency.
+- Remote cover requests use GitHub and jsDelivr. Game names or serials are sent for matching. Image copyrights remain with the respective rights holders.
+- Cores are separate binaries. Consult each original distribution for its exact license and source before redistribution. Some have noncommercial restrictions. [Libretro license overview](https://docs.libretro.com/development/licenses/). Exact license and corresponding source for every supplied binary have not been established.
+
+## Bundled web components
+
+| File | SHA-256 |
+|---|---|
+| web/vendor/atracdenc.js | 93f5f0defd75593e35f45ffb4c4a7f9a6eabaaa7a0901b89e794092168df3d42 |
+| web/vendor/cores/fb_alpha_libretro_ps3.SELF | 601455631bc659f0ab390ca1f124b907599dcea9bf97318de31e2f06786af93d |
+| web/vendor/cores/fceumm_classic_libretro_ps3.SELF | ab4300461365757fead2a802020d26343ca5189f0ebe1ba1ccb41f42214ba5d8 |
+| web/vendor/cores/fceumm_libretro_ps3.SELF | 179bf307d0dde7d25e7ca138d8b5322a60d1e5eba60f5feac8e447c53a29682d |
+| web/vendor/cores/gambatte_classic_libretro_ps3.SELF | e0f8a7ea5519b2d50888a047d8691a963f17fcc3436a136c30f6a146930c6676 |
+| web/vendor/cores/gambatte_libretro_ps3.SELF | 294c26558db008f8e2fbc96213cfb4c4f4335ec6d2f75597daf1f19f35d1d5a9 |
+| web/vendor/cores/genesis_plus_gx_classic_libretro_ps3.SELF | 836beb55d68a0ecefa479851d202206bed2165bccc2689e45759375ba5a6fc4d |
+| web/vendor/cores/genesis_plus_gx_libretro_ps3.SELF | c8e32f989f6a687ff51af4d2270aa9e98519a87cc0f42e2398c464f0578c43fd |
+| web/vendor/cores/mame78_libretro_ps3.SELF | 97a39cb0c5ed38ccd7e5dd70b6896ada703944adaa08d90ac1e25b6711f1a4a8 |
+| web/vendor/cores/mednafen_gba_libretro_ps3.SELF | f67ff755fcffbefac1a6909b1f00b830551c541a1bc615841055cd034d668178 |
+| web/vendor/cores/mednafen_ngp_libretro_ps3.SELF | a4f8a84d2f4073946698331f554e54f8780d1aa58d63f439e6c21f202dea40d8 |
+| web/vendor/cores/mednafen_pce_fast_libretro_ps3.SELF | bc654f466085a6c24dc89a6a9b0465217f0e46f3bce3a3383748fdaab7125afa |
+| web/vendor/cores/mednafen_vb_libretro_ps3.SELF | 53beaede68ffeaf8838e97d63762f080597c3e14a5deb5ed15d003abc622d412 |
+| web/vendor/cores/mednafen_wswan_libretro_ps3.SELF | 7bcd2c9189be22e6f4b28b210f32378ac4620ee167355cfd58f902a08c03a9cd |
+| web/vendor/cores/nestopia_libretro_ps3.SELF | 3250548ffd1d984b316cd5a9d0ce5c08479d44b932ffecb1b4696094cb7e83fe |
+| web/vendor/cores/prboom_libretro_ps3.SELF | 545c25c567a6782d88bc5e96b3b6b2a913f3b80ca7db158c5928dc0911d4929f |
+| web/vendor/cores/quicknes_libretro_ps3.SELF | 1e50057ccc84fbf43ee4dfcca8fbe814b51dac0ff100d033ca9e8f9ad3760736 |
+| web/vendor/cores/snes9x2010_libretro_ps3.SELF | a559254f78497185c1bd098b5d80bea48c1bc8554581a76d482fef906699a382 |
+| web/vendor/cores/snes9x_next_libretro_ps3.SELF | 0e901af9f1cb5fb376972cb29f8c9da444e1a4180257b7651b5ceebe718e741d |
+| web/vendor/cores/stella2014_libretro_ps3.SELF | 8f582761425192ee8c303efa8650d6e5237a84e5de1bc43eac34100c9f949e92 |
+| web/vendor/cores/stella_libretro_ps3.SELF | b8ac6243574338b7deb12bda2b350ab430cfede96c92370aafb9671c18e231b0 |
+| web/vendor/cores/tyrquake_libretro_ps3.SELF | 406ffba9abeacdc8b7d577ddde04634350ee022cf99e50b39f4211e62138ced3 |
+| web/vendor/cores/vba_next_classic_libretro_ps3.SELF | 182267347aa59e80e3adc3d9037afbfa98b38e89a3d41c1f6ae48520437cbfba |
+| web/vendor/cores/vba_next_libretro_ps3.SELF | 64dfe0b9e5780a994cd2625f7b4afa33b709f8c07a13c1d57a70ca665869d592 |
+| web/vendor/prboom.wad | a510481b21f04e7b08ebadf7abbb2be37ae3c771b056e4706b1571c546ec0778 |
+| web/vendor/Retro.PNG | f494d7c6fd5b1d6064f74261cd54abbcddc599e70146df216270e57dbc2cb30f |
+| web/vendor/Retro.SFO | e16d919477186be6cd3adcdbd08dcba7e38a7be02b6f3eeaf7e9b216b0a63217 |
+| web/vendor/RetroXMB-Launcher.BIN | f6ca039d178ab4be042e1787cb8ef3ca940ac29af5824ca882e13015e0b63644 |
+| web/vendor/SalsaDS.BIN | 897fe5d2ca86f1d5cd271907836c0b2f0b97994a5970060fa8daf601085dbf00 |
+| web/pkg-crypto.wasm | cb4a7dff28d349e5b4f324aeeb9654e23e0affe20ff94e561715c1d1f684ba1b |
+| web/ps3lzrc.wasm | 2ef0b310a67220ea79646c993ed65a07d9e688c0825a33dad52979797fa16629 |
+
 # Third-party components
 
 The Windows package reader, SFO code, debug cipher, and package builder were adapted from the source supplied in the user's Project folder. Confirm your rights to publish that source before selecting a repository license.
@@ -9,7 +63,6 @@ The Windows application calls external engines from the user's local Project dir
 - [webMAN MOD CONFIG data](https://github.com/aldostools/webMAN-MOD/tree/master/_Projects_/updater/PS2CONFIG)
 
 
-- PSXONPS3 0.4 build 139. The official package is copied unmodified into web/vendor/psxonps3.pkg. Its matching upstream source archive, including its license, is available as web/vendor/psxonps3-source.zip and at [the upstream release](https://github.com/Calyps0man/pcsx_rearmed_for_ps3/releases/tag/PSXONPS3).
 - RetroXMB launcher. The supplied Project's RetroXMB template is copied byte-for-byte from TEMPLATE/USRDIR/EBOOT.BIN. It is included for the user of that Project. See [RetroXMB Creator](https://www.psx-place.com/resources/retroxmb-creator.529/) and confirm your distribution rights for the supplied launcher before publishing it to a public repository.- Game names extracted by serial from https://github.com/PCSX2/pcsx2/blob/master/bin/resources/GameIndex.yaml and https://github.com/stenzek/duckstation/blob/master/data/resources/gamedb.yaml
 - Optional online cover previews use https://github.com/xlenore/psx-covers and https://github.com/xlenore/ps2-covers by disc serial.
 - PS3 SELF cores from RetroArch PSX-Place Community Edition v0.3-beta https://github.com/crystalct/RetroArch_PSX_CE/releases/tag/v0.3-beta . Source and component repositories https://github.com/crystalct/RetroArch_PSX_CE and https://github.com/crystalct/RetroArch . Individual core licenses apply.
@@ -78,7 +131,8 @@ modified by someone else and passed on, the recipients should know
 that what they have is not the original version, so that the original
 author's reputation will not be affected by problems that might be
 introduced by others.
-
+
+
   Finally, software patents pose a constant threat to the existence of
 any free program.  We wish to make sure that a company cannot
 effectively restrict the users of a free program by obtaining a
@@ -134,7 +188,8 @@ modification follow.  Pay close attention to the difference between a
 "work based on the library" and a "work that uses the library".  The
 former contains code derived from the library, whereas the latter must
 be combined with the library in order to run.
-
+
+
                   GNU LESSER GENERAL PUBLIC LICENSE
    TERMS AND CONDITIONS FOR COPYING, DISTRIBUTION AND MODIFICATION
 
@@ -181,7 +236,8 @@ Library.
   You may charge a fee for the physical act of transferring a copy,
 and you may at your option offer warranty protection in exchange for a
 fee.
-
+
+
   2. You may modify your copy or copies of the Library or any portion
 of it, thus forming a work based on the Library, and copy and
 distribute such modifications or work under the terms of Section 1
@@ -239,7 +295,8 @@ instead of to this License.  (If a newer version than version 2 of the
 ordinary GNU General Public License has appeared, then you can specify
 that version instead if you wish.)  Do not make any other change in
 these notices.
-
+
+
   Once this change is made in a given copy, it is irreversible for
 that copy, so the ordinary GNU General Public License applies to all
 subsequent copies and derivative works made from that copy.
@@ -290,7 +347,8 @@ Library will still fall under Section 6.)
 distribute the object code for the work under the terms of Section 6.
 Any executables containing that work also fall under Section 6,
 whether or not they are linked directly with the Library itself.
-
+
+
   6. As an exception to the Sections above, you may also combine or
 link a "work that uses the Library" with the Library to produce a
 work containing portions of the Library, and distribute that work
@@ -352,7 +410,8 @@ restrictions of other proprietary libraries that do not normally
 accompany the operating system.  Such a contradiction means you cannot
 use both them and the Library together in an executable that you
 distribute.
-
+
+
   7. You may place library facilities that are a work based on the
 Library side-by-side in a single library together with other library
 facilities not covered by this License, and distribute such a combined
@@ -393,7 +452,8 @@ subject to these terms and conditions.  You may not impose any further
 restrictions on the recipients' exercise of the rights granted herein.
 You are not responsible for enforcing compliance by third parties with
 this License.
-
+
+
   11. If, as a consequence of a court judgment or allegation of patent
 infringement or for any other reason (not limited to patent issues),
 conditions are imposed on you (whether by court order, agreement or
@@ -445,7 +505,8 @@ conditions either of that version or of any later version published by
 the Free Software Foundation.  If the Library does not specify a
 license version number, you may choose any version ever published by
 the Free Software Foundation.
-
+
+
   14. If you wish to incorporate parts of the Library into other free
 programs whose distribution conditions are incompatible with these,
 write to the author to ask for permission.  For software which is
@@ -479,7 +540,8 @@ SUCH HOLDER OR OTHER PARTY HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH
 DAMAGES.
 
                      END OF TERMS AND CONDITIONS
-
+
+
            How to Apply These Terms to Your New Libraries
 
   If you develop a new library, and you want it to be of the greatest
@@ -523,3 +585,553 @@ necessary.  Here is a sample; alter the names:
   Ty Coon, President of Vice
 
 That's all there is to it!
+
+## SalsaDS upstream notices and license texts
+
+# Código y herramientas de terceros
+
+Todo origen se registra aquí **antes** de copiar nada, con su licencia y la
+comprobación de que es compatible con el destino. En `lib/rsxkit/` y
+`lib/spukit/` (MIT) no entra código GPL. Nada de material de Nintendo o Sony:
+ni ROMs comerciales, ni BIOS, firmware o claves de la DS.
+
+SalsaDS es **GPL-2.0-or-later** (copyright de ricowp81); `lib/rsxkit/` y `lib/spukit/` son MIT.
+No se copia código de melonDS ni de NooDS (GPL-3.0, incompatible con GPL-2.0-o-posterior);
+de DeSmuME (GPL-2.0-o-posterior) sí se podría, registrándolo aquí antes.
+
+## Consulta de profundidad 3D (2026-10-26)
+DeSmuME, [`desmume/src/rasterize.cpp`](https://github.com/TASEmulators/desmume/blob/master/desmume/src/rasterize.cpp), GPL-2.0-or-later: consultada la comparación de igualdad con tolerancia; no se copió código. La implementación RSX y sus pruebas usan como contrato el rasterizador de referencia local (Z ±512, W ±255); sin cambio a ese contrato. Los estados genéricos de profundidad de `rsxkit` son código propio MIT.
+
+## Consulta de niebla final (2026-10-28)
+
+DeSmuME, el mismo `rasterize.cpp`, copyright 2009–2025 DeSmuME team,
+GPL-2.0-or-later: consultadas la actualización de `isFogged` y profundidad
+por fragmento y la pasada final `RenderEdgeMarkingAndFog()`. No se copió código.
+Se contrastó la regla de bandera opaca/translúcida y los registros con
+[GBATEK, DS 3D Toon, Edge, Fog, Alpha-Blending, Anti-Aliasing](https://problemkaputt.de/gbatek.htm#ds3dtoonedgefogalphablendingantialiasing).
+El contrato de interpolación entera sigue siendo `r3d_px.h`; se conserva
+su tratamiento de FOG_SHIFT 11–15. Los shaders y la repetición de pruebas
+de profundidad/ID son propios, GPL-2.0-or-later. Las mezclas genéricas de
+alfa mínimo y la salida de posproceso a un destino son código propio MIT
+en `rsxkit`, sin reglas ni código de la DS.
+
+## Bibliotecas propias (subtree)
+
+| Carpeta | Origen | Licencia | Notas |
+|---|---|---|---|
+| `lib/rsxkit/` | github.com/ricowp81/rsxkit (`f8870f2`, 2026-10-16) | MIT | Su `THIRD_PARTY.md` registra lo que contiene (formato de fragment programs de PSL1GHT, fuente 8x13 de X11 en dominio público, Scale2x como algoritmo, contribución de imágenes del 2D con conformidad de su autor) |
+| `lib/spukit/` | github.com/ricowp81/spukit (`7b01069`, 2026-10-16) | MIT | Código propio; compresión de bloques con el formato de LZ4 escrita desde la especificación |
+
+## Código propio copiado de Salsa64
+
+Salsa64 es del mismo autor (GPL-2.0-or-later en origen). Se copió y adaptó
+(nombres, puerto, rutas) código y herramientas **propios**, no el adaptado de
+terceros que Salsa64 registra en su propio `THIRD_PARTY.md`. Todos son del autor y
+quedan bajo la licencia de SalsaDS (GPL-2.0-or-later).
+
+| Archivo | Origen en Salsa64 | Notas |
+|---|---|---|
+| `mk/ps3.mk` | `mk/ps3.mk` | Sin las reglas de `FPO_CHECK` (llegan con la Fase 0.6 si hacen falta) |
+| `src/platform/ps3/{log.c,log.h,paths.h,autotest.h}` | `src/platform/ps3/` | Puerto UDP 18195, carpeta `/dev_hdd0/salsads` |
+| `tools/{build,docker-image,docker-image-ppc64,build-ppc64,qemu-ppc64,deploy-ps3}.sh`, `tools/udplog.py`, `tools/rpcs3-run.py`, `tools/rpcs3/*.yml`, `tools/spu-stack.py`, `docker/ppc64.Dockerfile` | los del mismo nombre | `rpcs3-run.py` conserva el nombre del candado de Salsa64 a propósito (RPCS3 compartido) |
+| `tests/phase0/udplog/` | `tests/phase0/udplog/` | |
+| `tests/phase0/jit-arm/ps3mapi.h` | `tests/phase0/jit-ppe/ps3mapi.h` (rama `jit-ps3mapi`) | Llamadas a PS3MAPI reescritas; los opcodes y el orden de argumentos se tomaron como referencia de github.com/bucanero/ps3mapi-lib (MIT) y github.com/crystalct/ps3mapidynarec (GPLv2) sin copiar su código |
+
+## Núcleo de sonido
+
+`src/audio/snd_voice.h` y las rutas nuevas de `src/audio/snd_mix.c` adaptan
+`desmume/src/SPU.cpp` y `SPU.h` de [TASEmulators/desmume](https://github.com/TASEmulators/desmume/tree/fc504ee0bc9ac3434cafcaae7b129c025499a609),
+commit `fc504ee0bc9ac3434cafcaae7b129c025499a609` (consulta 2026-10-28).
+Licencia comprobada en las cabeceras: GPL-2.0-or-later.
+Copyright (C) 2006 yopyop; Copyright (C) 2006 Theo Berkau;
+Copyright (C) 2008-2025 DeSmuME team. Ideas borrowed from Stephane Dallongeville's SCSP core.
+Se adaptan el avance por muestra, la diferencia e índice ADPCM, la restauración
+del bucle, la secuencia PSG/ruido, el redondeo de volumen/paneo y la selección,
+temporizador y FIFO de 16 muestras de SOUNDCAP. Las tablas IMA coinciden con las
+del estándar que ya estaban en el proyecto. Sin C++, asignaciones ni dependencias
+del emulador de origen; reloj entero nativo y bus LE propios. SOUNDBIAS conserva
+una implementación explícita (DeSmuME lo ignora); los casos límite y diferencias
+se describen en `fase2.md`. El modo anterior se conserva para comparación.
+
+## Datos de compatibilidad de guardado
+
+Consulta del 2026-10-26: [GBATEK, comandos SPI del cartucho infrarrojo](https://mgba-emu.github.io/gbatek/#ds-cart-infrared-cartridge-spi-commands), prefijo 00h y cambio de 1 a 4 MHz; [DeSmuME, mc.cpp](https://github.com/TASEmulators/desmume/blob/master/desmume/src/mc.cpp), GPL-2.0-o-posterior, tratamiento de 00h y RDSR. Implementación propia del paso hacia la flash, sin copiar código. JEDEC y latencias sin cambios: el fallo observado ocurre en RDSR antes de cualquier RDID.
+
+| Archivo | Origen | Licencia | Notas |
+|---|---|---|---|
+| `src/core/save.c` (tabla `known[]`) | DeSmuME, `desmume/src/mc.cpp` (lista blanca por código de juego: `ASMK`, `AL3`, `AH5`, `AVH`, `AQ3` con dirección de un byte; `BDE`, `BPV` con dos; consultada el 2026-10-19) | GPL-2.0-o-posterior | Solo se tomaron los códigos y el dato (ancho de dirección), no código. La idea de deducir por el número de bytes de dirección es de su autodetección; la implementación es propia |
+| `src/core/save.c` (Pokémon, Mario Kart DS, NSMB, SM64 DS) | Hechos de compatibilidad (tamaño del chip de cada juego), GBATEK y los archivos de guardado que se ven en uso | datos, no obra | DeSmuME no trae tabla de tamaños por juego (usa una base externa por CRC); no se tomó nada de melonDS ni de NooDS (GPL-3.0) |
+| `src/core/save.c` (`AMH`, Metroid Prime Hunters) | Conversaciones AUXSPI observadas del respaldo propio europeo: dirección de tres bytes, escritura 0Ah y lectura 03h hasta 03DF00h; [bitácora de desarrollo de Prime Hunters](https://github.com/mstan/MetroidPrimeHuntersRecomp/blob/main/docs/BRINGUP.md), apartado 6, consultado el 2026-10-21 | Hechos de compatibilidad, no código | La bitácora declara Flash de 256 KiB para AMHE; las conversaciones de AMHP concuerdan. Solo se consulta ese documento; no se toma código, datos de ROM ni implementaciones de otros emuladores |
+| `src/core/save.c` (escritura parcial Flash 0Ah) | [Micron M45PE20, revisión B, marzo de 2014](https://www.alliancememory.com/wp-content/uploads/M45PE20_rev_b.pdf), página 24, PAGE WRITE; consultada el 2026-10-21 | Hechos de hardware | Los bytes no dirigidos de una página se conservan aunque haya un borrado interno. 0Ah permite cambiar bits en ambos sentidos; 02h solo de 1 a 0. Implementación propia, sin copiar texto ni código |
+
+## Inicialización local Wi-Fi
+
+Consulta del 2026-10-28: [GBATEK, calibración del firmware](https://problemkaputt.de/gbatek-ds-firmware-wifi-calibration-data.htm),
+[mapa de E/S](https://problemkaputt.de/gbatek.htm#dswifiiomap), control, apagado, baseband y registros no usados.
+`src/core/wifi.c` y el bloque de configuración de `src/core/spi.c` son implementaciones propias de esa descripción:
+longitud, CRC, máscaras, memoria local y acceso BB. Las tablas de calibración BB/RF son ceros sintéticos; no se tomó firmware,
+BIOS, claves ni calibración de una consola. No hay transmisión ni recepción.
+
+También se consultaron [DeSmuME, mc.cpp](https://github.com/TASEmulators/desmume/blob/master/desmume/src/mc.cpp)
+(00h, RDSR y versión IR 08h/AAh) y
+[firmware.cpp](https://github.com/TASEmulators/desmume/blob/master/desmume/src/firmware.cpp)
+(longitud y CRC del bloque Wi-Fi), ambos GPL-2.0-o-posterior. Sin copiar código ni tablas; la traza de HeartGold
+anterior al aviso no solicita RDID ni 08h, por lo que no se cambia AUXSPI ni su identificador Flash.
+
+## Toolchain (no se distribuye con el repositorio)
+
+| Herramienta | Uso | Licencia | Notas |
+|---|---|---|---|
+| ps3toolchain / PSL1GHT (`ps3dev`) | compilar los programas de PS3 | GPL/LGPL (GCC, binutils), MIT (PSL1GHT) | Nunca el SDK de Sony. Viene dentro de la imagen de Docker de Salsa64 |
+| NVIDIA Cg Toolkit 3.1 | `cgcomp` (shaders del RSX) | Propietaria | Solo dentro de la imagen local de Docker: **la imagen no se publica** |
+| Debian `gcc-powerpc64-linux-gnu`, `qemu-user-static` | pruebas big-endian en la Mac | GPL | Solo herramientas de prueba |
+
+## ROMs de prueba y su toolchain
+
+| Origen | Uso | Licencia | Notas |
+|---|---|---|---|
+| BlocksDS v1.24.0 (github.com/blocksds/sdk; imagen `skylyrac/blocksds` fijada por digest) | construir `tests/roms` | libnds y crt0 zlib; picolibc MIT/BSD; libgcc GPL-3.0 + excepción de runtime; ndstool GPL-3.0/MIT | Lo que acaba dentro de las ROMs y sus avisos: `tests/roms/homebrew/AVISOS.md` y `docs/fase0.md` (0.2) |
+| melonDS 1.1 (github.com/melonDS-emu/melonDS) | emulador de referencia, solo para comparar | GPL-3.0 | Instalado fuera del repositorio; `tools/melonds-run.py` solo lo lanza y lee su memoria por GDB. **No se copia código suyo** |
+| DeSmuME | referencia y adaptación del sonido | GPL-2.0-or-later | Origen fijado y avisos en «Núcleo de sonido»; no se distribuye el emulador |
+| NooDS | referencia posible | GPL-3.0 | No se consulta ni se copia su código |
+| gba-suite (jsmolka) | modelo para pruebas de ARMv4T | MIT | No se copió nada |
+| RockWrestler, armwrestler-gba-fixed | — | sin licencia visible | **No se copian ni redistribuyen** |
+
+Código propio: `tests/roms/src/` (marco `sds`, `hola`, `cpu9` y su modelo de
+ARM, ARM7 mínimo, ícono) y `tools/melonds-run.py`.
+
+Código propio de la Fase 1.3: `src/core/save.c`, `tests/roms/src/{ocio,carga,save}/`, `tools/{carga-gold.sh,melonds-dump.py}` y los cambios de `sched.c`, `spi.c` y `tests/phase1/nucleo/`; escrito desde GBATEK, sin código de melonDS, NooDS ni DeSmuME.
+
+Código propio de la Fase 1.2: `src/core/` (máquina de la DS), `src/bios/` (BIOS en HLE y arranque directo), `src/host/cpurun.c`,
+`tests/roms/src/{mem,irq,dma,ipc,bios,periph,demo}/` y `common/hw.h`, `tests/phase1/nucleo/`, `tools/{gen-bios-vectors,compare-image}.py`.
+Escrito desde GBATEK; melonDS solo se lanza y se lee su memoria por GDB; sin código de melonDS, NooDS ni DeSmuME. Los
+manejadores de IRQ de la BIOS son seis y nueve instrucciones ARM escritas para el contrato que documenta GBATEK
+(ensambladas aparte con `arm-none-eabi-as`). Los datos comprimidos de las pruebas de la BIOS los generan compresores
+propios (`tools/gen-bios-vectors.py`) desde la descripción de los formatos.
+
+Código propio de la Fase 1.1: `src/cpu/` (intérpretes ARM7/ARM9), `src/host/` (corredor de ROMs, máquina mínima y banco de los intérpretes), `tests/unit/test_acore_*.c` y `acore_tm.h`, `tests/roms/src/cpuarm/` y `tests/roms/src/common/sds7.c`; `tools/cpurun.sh`. Los grupos de `tests/roms/src/cpu9/` se movieron a `groups.h` para compartirlos con `cpuarm`. Sin código de melonDS, NooDS ni DeSmuME: melonDS se usa solo como emulador de referencia (se lanza y se lee su memoria por GDB con `tools/melonds-run.py`).
+
+Código propio de la Fase 0.5 y 0.6, escrito desde GBATEK (documentación, sin
+copiar código de ningún emulador) y desde las bibliotecas MIT del proyecto:
+`src/gpu2d/` (referencia, compositor SPE/host y escenas sintéticas),
+`src/frontend/{dspad,layout}.{h,c}` (entrada y geometría de las pantallas),
+`tests/phase0/spe-gpu2d` y `tests/phase0/dual-screen`, `tools/raw-png.py`. De la Fase 0.7: `src/jit/` (codificadores ARM y PowerPC desde los manuales públicos, traductor, intérprete de referencia) y `tests/phase0/jit-arm`; `mk/rec-cache.ld` y `tests/phase0/jit-arm/rec_cache.c` están adaptados de la caché de código y su prueba de Salsa64 (código propio del autor). El
+texto en pantalla usa la fuente 8x13 de X11 (dominio público) que ya trae
+`lib/rsxkit`.
+## Documentación consultada (sin código)
+
+| Fuente | Para qué | Notas |
+|---|---|---|
+| GBATEK (Martin Korth), páginas por tema de problemkaputt.de: mapas de memoria, control de WRAM y VRAM, interrupciones, temporizadores, DMA, IPC, teclado (EXTKEYIN), SPI, firmware (cabecera y datos de usuario), pantalla táctil, gestión de energía, RTC, cartucho (puertos, protocolo y cabecera), funciones de la BIOS (resumen, Halt, aritméticas, copia de memoria, descompresión, varias), matemáticas, control de energía, memoria del cartucho y RAM principal, modos de video y captura | `src/core` y `src/bios` (Fase 1.2): comportamiento de cada periférico, formatos de los descompresores y datos de usuario del firmware | Leído el 2026-10-17; solo hechos de hardware, nada de texto ni código. Lo que GBATEK no dice y se decidió de otra manera (valores iniciales, cola de respuesta del táctil, calibración generada) está en el encabezado del archivo que lo decide |
+| GBATEK (Martin Korth), «DS Cartridge Backup» (problemkaputt.de) | `src/core/save.c` (Fase 1.3): tipos y tamaños de EEPROM, FRAM y Flash, órdenes y bytes de dirección de cada uno, registro de estado (WIP, WEL, WP, SRWD), tamaños de página, qué contestan RDSR y RDID y cómo se infieren el ancho de dirección y el tamaño | Leído el 2026-10-17; solo hechos de hardware (y los nombres de los juegos de ejemplo para la tabla de tres códigos), nada de texto ni código |
+| melonDS 1.1 (GPLv3), usado como emulador de referencia | Fase 1.3: qué valores deja en la RAM compartida del arranque (segunda copia del identificador del chip, CRC16 de la cabecera y del área segura, 5835h), el tamaño del archivo de guardado que crea para New Super Mario Bros. (8192 bytes) y Mario Kart DS (262144), y sus divergencias con GBATEK en el chip de guardado (tabla de `docs/fase1.md`) | Solo se lanzó y se leyó su memoria y sus registros por el stub de GDB; sin código de melonDS |
+| Fragmentos de código de los respaldos del autor (unas decenas de instrucciones del ARM9 y del ARM7 de New Super Mario Bros., volcadas de la RAM de la emulación y desensambladas con objdump) | Entender, a mano, por qué dos juegos se detenían (la rutina de apagado y la espera sobre un indicador); la causa real se confirmó con el chip de guardado y las escrituras del firmware | Solo para diagnosticar: no se guardó ni se copió nada, y lo descubierto se describe por el comportamiento del hardware que faltaba |
+| Desensamblado del `crt0` de BlocksDS y de los símbolos de libnds (objdump de la imagen de Docker; ambos son zlib/MPL-2.0) | Entender el apretón de manos por IPCSYNC del arranque, dónde pone libnds su manejador de IRQ y sus banderas de IntrWait, y los registros de las SWI | Es la herramienta de las ROMs de prueba, no material de Nintendo; no se copió ni se guarda su desensamblado |
+
+| Fuente | Para qué | Notas |
+|---|---|---|
+| GBATEK (Martin Korth): reglas de alineación de la CPU ARM, LDM/STM, multiplicación, excepciones, transferencia de un solo dato (LDR/STR/PLD), PSR (MRS/MSR), CP15 (ID, registro de control, TCM) | `src/cpu/` (Fase 1.1): comportamiento por versión (ARMv4T / ARMv5TE), vectores y LR de cada excepción, registro de control y regiones de TCM | Leído el 2026-10-17 en las páginas por tema de problemkaputt.de; solo se tomaron hechos de hardware, nada de texto ni código |
+| ARM Architecture Reference Manual (DDI 0100I), ARM7TDMI y ARM946E-S TRM | `src/cpu/`: semántica de las instrucciones ARM y Thumb, modelo de abortos, Q y saturación, multiplicaciones de 16 bits | Referencia de la semántica; la codificación y los casos de borde se escribieron de memoria del manual y se contrastaron con la ROM `cpuarm` en melonDS. No se copió texto |
+| GBATEK (Martin Korth), secciones del 3D de la DS | `tests/phase0/spe-raster3d`: campos de TEXIMAGE_PARAM y PLTT_BASE, formatos de textura (directo A1BGR5, paletas de 16 y 256 con el índice 0 transparente), expansión de 5 a 6 bits, fórmulas de modulación y de mezcla alfa | Solo la descripción del hardware; no se copió código de ningún emulador |
+| Documentación del SPU (intrínsecos de spu-gcc en `spu_internals.h` del toolchain) | `r3d_vec.h`: `spu_re` es `fi(frest)`; recíproco con un paso de Newton | Parte del toolchain (ps3toolchain) |
+
+El rasterizador de `tests/phase0/spe-raster3d` (núcleo, referencia, escena y
+programa SPU) es código propio; usa `lib/spukit` como biblioteca.
+
+| Fuente | Para qué | Notas |
+|---|---|---|
+| GBATEK (Martin Korth), motores 2D, fondos, OBJ, ventanas, efectos de color, DISPCNT, captura y visualización de memoria principal | `src/gpu2d/` y `src/core/video.c` (Fase 2.1) | Solo hechos de hardware; ni texto ni código |
+| melonDS 1.1 (GPL-3.0), solo ejecutado | Comparar la imagen del motor A con la de las ROMs propias (`tools/gfx-compare.py`) y medir líneas y mosaico por caja negra | **No se copió ni se leyó su código**; las fórmulas de color y el mosaico salieron de ajustar el comportamiento observado. Sin NooDS ni DeSmuME |
+
+| Fuente | Para qué | Notas |
+|---|---|---|
+| GBATEK (Martin Korth), sonido de la DS (canales, formatos PCM8/PCM16/IMA-ADPCM/PSG y ruido, SOUNDCNT, SOUNDBIAS, captura) y FIFO de comandos del motor de geometría (GXSTAT, GXFIFO, IRQ 21) | `src/audio/`, `src/core/sound.c`, la FIFO de `src/core/io.c` (Fase 2.2) | Solo hechos de hardware; ni texto ni código |
+| IMA ADPCM (especificación pública de IMA/DVI): tabla de 89 pasos y ajuste de índice | `src/audio/snd_mix.c`, `tools/gen-snd-data.py` | Datos del estándar, de dominio público; el codificador de prueba es propio |
+| melonDS 1.1 (GPL-3.0), solo ejecutado | Comparar muestra a muestra el mezclador de sonido (`tools/snd-compare.py`), las tablas de las SWI 1Ah–1Ch (`tools/gen-bios-tables.py --check`) y el comportamiento de la FIFO de geometría (ROM `gx`) | **No se copió ni se leyó su código**; las fórmulas salieron de ajustar su comportamiento (capturas de SNDCAP y valores devueltos por la BIOS libre). Las tablas **no** se copiaron: se generan con su fórmula |
+
+
+
+MIT License
+
+Copyright (c) 2026 ricowp81
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+MIT License
+
+Copyright (c) 2026 ricowp81
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+                    GNU GENERAL PUBLIC LICENSE
+                       Version 2, June 1991
+
+ Copyright (C) 1989, 1991 Free Software Foundation, Inc.,
+ <https://fsf.org/>
+ Everyone is permitted to copy and distribute verbatim copies
+ of this license document, but changing it is not allowed.
+
+                            Preamble
+
+  The licenses for most software are designed to take away your
+freedom to share and change it.  By contrast, the GNU General Public
+License is intended to guarantee your freedom to share and change free
+software--to make sure the software is free for all its users.  This
+General Public License applies to most of the Free Software
+Foundation's software and to any other program whose authors commit to
+using it.  (Some other Free Software Foundation software is covered by
+the GNU Lesser General Public License instead.)  You can apply it to
+your programs, too.
+
+  When we speak of free software, we are referring to freedom, not
+price.  Our General Public Licenses are designed to make sure that you
+have the freedom to distribute copies of free software (and charge for
+this service if you wish), that you receive source code or can get it
+if you want it, that you can change the software or use pieces of it
+in new free programs; and that you know you can do these things.
+
+  To protect your rights, we need to make restrictions that forbid
+anyone to deny you these rights or to ask you to surrender the rights.
+These restrictions translate to certain responsibilities for you if you
+distribute copies of the software, or if you modify it.
+
+  For example, if you distribute copies of such a program, whether
+gratis or for a fee, you must give the recipients all the rights that
+you have.  You must make sure that they, too, receive or can get the
+source code.  And you must show them these terms so they know their
+rights.
+
+  We protect your rights with two steps: (1) copyright the software, and
+(2) offer you this license which gives you legal permission to copy,
+distribute and/or modify the software.
+
+  Also, for each author's protection and ours, we want to make certain
+that everyone understands that there is no warranty for this free
+software.  If the software is modified by someone else and passed on, we
+want its recipients to know that what they have is not the original, so
+that any problems introduced by others will not reflect on the original
+authors' reputations.
+
+  Finally, any free program is threatened constantly by software
+patents.  We wish to avoid the danger that redistributors of a free
+program will individually obtain patent licenses, in effect making the
+program proprietary.  To prevent this, we have made it clear that any
+patent must be licensed for everyone's free use or not licensed at all.
+
+  The precise terms and conditions for copying, distribution and
+modification follow.
+
+                    GNU GENERAL PUBLIC LICENSE
+   TERMS AND CONDITIONS FOR COPYING, DISTRIBUTION AND MODIFICATION
+
+  0. This License applies to any program or other work which contains
+a notice placed by the copyright holder saying it may be distributed
+under the terms of this General Public License.  The "Program", below,
+refers to any such program or work, and a "work based on the Program"
+means either the Program or any derivative work under copyright law:
+that is to say, a work containing the Program or a portion of it,
+either verbatim or with modifications and/or translated into another
+language.  (Hereinafter, translation is included without limitation in
+the term "modification".)  Each licensee is addressed as "you".
+
+Activities other than copying, distribution and modification are not
+covered by this License; they are outside its scope.  The act of
+running the Program is not restricted, and the output from the Program
+is covered only if its contents constitute a work based on the
+Program (independent of having been made by running the Program).
+Whether that is true depends on what the Program does.
+
+  1. You may copy and distribute verbatim copies of the Program's
+source code as you receive it, in any medium, provided that you
+conspicuously and appropriately publish on each copy an appropriate
+copyright notice and disclaimer of warranty; keep intact all the
+notices that refer to this License and to the absence of any warranty;
+and give any other recipients of the Program a copy of this License
+along with the Program.
+
+You may charge a fee for the physical act of transferring a copy, and
+you may at your option offer warranty protection in exchange for a fee.
+
+  2. You may modify your copy or copies of the Program or any portion
+of it, thus forming a work based on the Program, and copy and
+distribute such modifications or work under the terms of Section 1
+above, provided that you also meet all of these conditions:
+
+    a) You must cause the modified files to carry prominent notices
+    stating that you changed the files and the date of any change.
+
+    b) You must cause any work that you distribute or publish, that in
+    whole or in part contains or is derived from the Program or any
+    part thereof, to be licensed as a whole at no charge to all third
+    parties under the terms of this License.
+
+    c) If the modified program normally reads commands interactively
+    when run, you must cause it, when started running for such
+    interactive use in the most ordinary way, to print or display an
+    announcement including an appropriate copyright notice and a
+    notice that there is no warranty (or else, saying that you provide
+    a warranty) and that users may redistribute the program under
+    these conditions, and telling the user how to view a copy of this
+    License.  (Exception: if the Program itself is interactive but
+    does not normally print such an announcement, your work based on
+    the Program is not required to print an announcement.)
+
+These requirements apply to the modified work as a whole.  If
+identifiable sections of that work are not derived from the Program,
+and can be reasonably considered independent and separate works in
+themselves, then this License, and its terms, do not apply to those
+sections when you distribute them as separate works.  But when you
+distribute the same sections as part of a whole which is a work based
+on the Program, the distribution of the whole must be on the terms of
+this License, whose permissions for other licensees extend to the
+entire whole, and thus to each and every part regardless of who wrote it.
+
+Thus, it is not the intent of this section to claim rights or contest
+your rights to work written entirely by you; rather, the intent is to
+exercise the right to control the distribution of derivative or
+collective works based on the Program.
+
+In addition, mere aggregation of another work not based on the Program
+with the Program (or with a work based on the Program) on a volume of
+a storage or distribution medium does not bring the other work under
+the scope of this License.
+
+  3. You may copy and distribute the Program (or a work based on it,
+under Section 2) in object code or executable form under the terms of
+Sections 1 and 2 above provided that you also do one of the following:
+
+    a) Accompany it with the complete corresponding machine-readable
+    source code, which must be distributed under the terms of Sections
+    1 and 2 above on a medium customarily used for software interchange; or,
+
+    b) Accompany it with a written offer, valid for at least three
+    years, to give any third party, for a charge no more than your
+    cost of physically performing source distribution, a complete
+    machine-readable copy of the corresponding source code, to be
+    distributed under the terms of Sections 1 and 2 above on a medium
+    customarily used for software interchange; or,
+
+    c) Accompany it with the information you received as to the offer
+    to distribute corresponding source code.  (This alternative is
+    allowed only for noncommercial distribution and only if you
+    received the program in object code or executable form with such
+    an offer, in accord with Subsection b above.)
+
+The source code for a work means the preferred form of the work for
+making modifications to it.  For an executable work, complete source
+code means all the source code for all modules it contains, plus any
+associated interface definition files, plus the scripts used to
+control compilation and installation of the executable.  However, as a
+special exception, the source code distributed need not include
+anything that is normally distributed (in either source or binary
+form) with the major components (compiler, kernel, and so on) of the
+operating system on which the executable runs, unless that component
+itself accompanies the executable.
+
+If distribution of executable or object code is made by offering
+access to copy from a designated place, then offering equivalent
+access to copy the source code from the same place counts as
+distribution of the source code, even though third parties are not
+compelled to copy the source along with the object code.
+
+  4. You may not copy, modify, sublicense, or distribute the Program
+except as expressly provided under this License.  Any attempt
+otherwise to copy, modify, sublicense or distribute the Program is
+void, and will automatically terminate your rights under this License.
+However, parties who have received copies, or rights, from you under
+this License will not have their licenses terminated so long as such
+parties remain in full compliance.
+
+  5. You are not required to accept this License, since you have not
+signed it.  However, nothing else grants you permission to modify or
+distribute the Program or its derivative works.  These actions are
+prohibited by law if you do not accept this License.  Therefore, by
+modifying or distributing the Program (or any work based on the
+Program), you indicate your acceptance of this License to do so, and
+all its terms and conditions for copying, distributing or modifying
+the Program or works based on it.
+
+  6. Each time you redistribute the Program (or any work based on the
+Program), the recipient automatically receives a license from the
+original licensor to copy, distribute or modify the Program subject to
+these terms and conditions.  You may not impose any further
+restrictions on the recipients' exercise of the rights granted herein.
+You are not responsible for enforcing compliance by third parties to
+this License.
+
+  7. If, as a consequence of a court judgment or allegation of patent
+infringement or for any other reason (not limited to patent issues),
+conditions are imposed on you (whether by court order, agreement or
+otherwise) that contradict the conditions of this License, they do not
+excuse you from the conditions of this License.  If you cannot
+distribute so as to satisfy simultaneously your obligations under this
+License and any other pertinent obligations, then as a consequence you
+may not distribute the Program at all.  For example, if a patent
+license would not permit royalty-free redistribution of the Program by
+all those who receive copies directly or indirectly through you, then
+the only way you could satisfy both it and this License would be to
+refrain entirely from distribution of the Program.
+
+If any portion of this section is held invalid or unenforceable under
+any particular circumstance, the balance of the section is intended to
+apply and the section as a whole is intended to apply in other
+circumstances.
+
+It is not the purpose of this section to induce you to infringe any
+patents or other property right claims or to contest validity of any
+such claims; this section has the sole purpose of protecting the
+integrity of the free software distribution system, which is
+implemented by public license practices.  Many people have made
+generous contributions to the wide range of software distributed
+through that system in reliance on consistent application of that
+system; it is up to the author/donor to decide if he or she is willing
+to distribute software through any other system and a licensee cannot
+impose that choice.
+
+This section is intended to make thoroughly clear what is believed to
+be a consequence of the rest of this License.
+
+  8. If the distribution and/or use of the Program is restricted in
+certain countries either by patents or by copyrighted interfaces, the
+original copyright holder who places the Program under this License
+may add an explicit geographical distribution limitation excluding
+those countries, so that distribution is permitted only in or among
+countries not thus excluded.  In such case, this License incorporates
+the limitation as if written in the body of this License.
+
+  9. The Free Software Foundation may publish revised and/or new versions
+of the General Public License from time to time.  Such new versions will
+be similar in spirit to the present version, but may differ in detail to
+address new problems or concerns.
+
+Each version is given a distinguishing version number.  If the Program
+specifies a version number of this License which applies to it and "any
+later version", you have the option of following the terms and conditions
+either of that version or of any later version published by the Free
+Software Foundation.  If the Program does not specify a version number of
+this License, you may choose any version ever published by the Free Software
+Foundation.
+
+  10. If you wish to incorporate parts of the Program into other free
+programs whose distribution conditions are different, write to the author
+to ask for permission.  For software which is copyrighted by the Free
+Software Foundation, write to the Free Software Foundation; we sometimes
+make exceptions for this.  Our decision will be guided by the two goals
+of preserving the free status of all derivatives of our free software and
+of promoting the sharing and reuse of software generally.
+
+                            NO WARRANTY
+
+  11. BECAUSE THE PROGRAM IS LICENSED FREE OF CHARGE, THERE IS NO WARRANTY
+FOR THE PROGRAM, TO THE EXTENT PERMITTED BY APPLICABLE LAW.  EXCEPT WHEN
+OTHERWISE STATED IN WRITING THE COPYRIGHT HOLDERS AND/OR OTHER PARTIES
+PROVIDE THE PROGRAM "AS IS" WITHOUT WARRANTY OF ANY KIND, EITHER EXPRESSED
+OR IMPLIED, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.  THE ENTIRE RISK AS
+TO THE QUALITY AND PERFORMANCE OF THE PROGRAM IS WITH YOU.  SHOULD THE
+PROGRAM PROVE DEFECTIVE, YOU ASSUME THE COST OF ALL NECESSARY SERVICING,
+REPAIR OR CORRECTION.
+
+  12. IN NO EVENT UNLESS REQUIRED BY APPLICABLE LAW OR AGREED TO IN WRITING
+WILL ANY COPYRIGHT HOLDER, OR ANY OTHER PARTY WHO MAY MODIFY AND/OR
+REDISTRIBUTE THE PROGRAM AS PERMITTED ABOVE, BE LIABLE TO YOU FOR DAMAGES,
+INCLUDING ANY GENERAL, SPECIAL, INCIDENTAL OR CONSEQUENTIAL DAMAGES ARISING
+OUT OF THE USE OR INABILITY TO USE THE PROGRAM (INCLUDING BUT NOT LIMITED
+TO LOSS OF DATA OR DATA BEING RENDERED INACCURATE OR LOSSES SUSTAINED BY
+YOU OR THIRD PARTIES OR A FAILURE OF THE PROGRAM TO OPERATE WITH ANY OTHER
+PROGRAMS), EVEN IF SUCH HOLDER OR OTHER PARTY HAS BEEN ADVISED OF THE
+POSSIBILITY OF SUCH DAMAGES.
+
+                     END OF TERMS AND CONDITIONS
+
+            How to Apply These Terms to Your New Programs
+
+  If you develop a new program, and you want it to be of the greatest
+possible use to the public, the best way to achieve this is to make it
+free software which everyone can redistribute and change under these terms.
+
+  To do so, attach the following notices to the program.  It is safest
+to attach them to the start of each source file to most effectively
+convey the exclusion of warranty; and each file should have at least
+the "copyright" line and a pointer to where the full notice is found.
+
+    <one line to give the program's name and a brief idea of what it does.>
+    Copyright (C) <year>  <name of author>
+
+    This program is free software; you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation; either version 2 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License along
+    with this program; if not, see <https://www.gnu.org/licenses/>.
+
+Also add information on how to contact you by electronic and paper mail.
+
+If the program is interactive, make it output a short notice like this
+when it starts in an interactive mode:
+
+    Gnomovision version 69, Copyright (C) year name of author
+    Gnomovision comes with ABSOLUTELY NO WARRANTY; for details type `show w'.
+    This is free software, and you are welcome to redistribute it
+    under certain conditions; type `show c' for details.
+
+The hypothetical commands `show w' and `show c' should show the appropriate
+parts of the General Public License.  Of course, the commands you use may
+be called something other than `show w' and `show c'; they could even be
+mouse-clicks or menu items--whatever suits your program.
+
+You should also get your employer (if you work as a programmer) or your
+school, if any, to sign a "copyright disclaimer" for the program, if
+necessary.  Here is a sample; alter the names:
+
+  Yoyodyne, Inc., hereby disclaims all copyright interest in the program
+  `Gnomovision' (which makes passes at compilers) written by James Hacker.
+
+  <signature of Moe Ghoul>, 1 April 1989
+  Moe Ghoul, President of Vice
+
+This General Public License does not permit incorporating your program into
+proprietary programs.  If your program is a subroutine library, you may
+consider it more useful to permit linking proprietary applications with the
+library.  If this is what you want to do, use the GNU Lesser General
+Public License instead of this License.

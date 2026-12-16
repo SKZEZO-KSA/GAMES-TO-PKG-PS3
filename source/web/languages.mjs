@@ -1,5 +1,8 @@
 export const languages={ar:"العربية",en:"English",fr:"Français",de:"Deutsch",es:"Español",it:"Italiano",pt:"Português",ru:"Русский",ja:"日本語"};
 const rows={
+  browseArt:"تصفّح|Browse|Parcourir|Durchsuchen|Explorar|Sfoglia|Procurar|Обзор|参照",
+  emptyArt:"لم يُحدّد ملف|No file selected|Aucun fichier sélectionné|Keine Datei ausgewählt|Ningún archivo seleccionado|Nessun file selezionato|Nenhum arquivo selecionado|Файл не выбран|ファイル未選択",
+  dsError:"ملف NDS غير صالح أو مشفّر|Invalid or encrypted NDS file|Fichier NDS invalide ou chiffré|Ungültige oder verschlüsselte NDS-Datei|Archivo NDS no válido o cifrado|File NDS non valido o cifrato|Arquivo NDS inválido ou criptografado|Файл NDS повреждён или зашифрован|NDSファイルが無効または暗号化されています",
   audio:"ترميز الصوت|Encoding audio|Encodage audio|Audio kodieren|Codificando audio|Codifica audio|Codificando áudio|Кодирование звука|音声をエンコード中",
   ps1Layout:"هذا القرص يحتاج تحويل PS1 Classics في نسخة ويندوز. اختر ملف CUE مع جميع المسارات.|Use Windows PS1 Classics for this disc. Select the CUE with all tracks.|Utilisez PS1 Classics sous Windows avec le CUE et toutes les pistes.|PS1 Classics unter Windows mit CUE und allen Tracks verwenden.|Usa PS1 Classics en Windows con CUE y todas las pistas.|Usa PS1 Classics su Windows con il CUE e tutte le tracce.|Use PS1 Classics no Windows com o CUE e todas as faixas.|Используйте PS1 Classics в Windows с CUE и всеми дорожками.|Windows版のPS1 ClassicsでCUEと全トラックを選択してください。",
   gameFolder:"مجلد اللعبة|Game folder|Dossier du jeu|Spielordner|Carpeta del juego|Cartella del gioco|Pasta do jogo|Папка игры|ゲームフォルダー",

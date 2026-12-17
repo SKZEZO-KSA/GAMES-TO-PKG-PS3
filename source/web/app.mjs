@@ -1,5 +1,5 @@
 import {languages,message} from "./languages.mjs";
-import {getArtwork,artChoices} from "./cover-urls.mjs";
+import {getArtwork,artChoices,artworkUrl} from "./cover-urls.mjs";
 import {discTitles} from "./titles.mjs";
 import {inspect,mergeCue,cueTracks,matchTrack} from "./core.mjs";
 const strings={
@@ -53,8 +53,20 @@ function render() {
     if(!preview){card.append(caption);$("art").append(card);continue;}
     preview.style.backgroundImage="";
     if(source){
-      const image=new Image();image.alt=name;image.src=url(source);card.append(image);
-      preview.style.backgroundImage="url("+image.src+")";
+      const image=new Image();image.alt=name;card.append(image);
+      const show=src=>{
+        if(!image.isConnected)return;
+        image.src=src;
+        preview.style.backgroundImage='url("'+src+'")';
+      };
+      const fallback=()=>{
+        image.onerror=null;
+        artworkUrl(source).then(show).catch(()=>{});
+      };
+      image.onerror=fallback;
+      const src=url(source);
+      image.src=src;
+      preview.style.backgroundImage='url("'+src+'")';
     }else{
       const empty=document.createElement("span");empty.textContent="—";empty.className="art-placeholder";card.append(empty);
     }
@@ -104,11 +116,16 @@ function list(){
   const total=document.createElement("p");total.textContent=Math.min(matches.length,500)+" / "+matches.length+" "+t("entries");$("entries").append(total);
 }
 async function cover(result,id){
-  const [icon,scene]=await getArtwork(current,result);
+  const [icon,scene]=await getArtwork(current,result,early=>{
+    if(early&&id===ticket&&info===result&&result.cover!==early){
+      result.cover=early;render();
+    }
+  });
   if(id!==ticket)return;
+  const changed=result.cover!==icon||result.scene!==scene;
   result.cover=icon;
   result.scene=scene;
-  if(icon || scene)render();
+  if(changed&&(icon||scene))render();
 }
 const handles=new WeakMap();
 const readFailure=error=>["NotReadableError","NotAllowedError","NotFoundError","SecurityError"].includes(error.name);

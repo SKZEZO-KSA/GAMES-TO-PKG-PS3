@@ -3,7 +3,7 @@ import {readFile,writeFile,readdir} from "node:fs/promises";
 import {resolve} from "node:path";
 
 const read=name=>readFile(new URL("./web/"+name,import.meta.url),"utf8");
-const files=["languages","build-pkg","retro-self","retro-icon","retro","core","ps2-defaults","ps2-configs","ps2-build","pop-assets","cdda","pop","local-storage","disc-data","titles","cover-urls","app","unified"];
+const files=["languages","build-pkg","retro-self","retro-icon","retro","core","ps2-defaults","ps2-configs","blank-vmc","ps2-build","pop-assets","cdda","pop","local-storage","disc-data","titles","cover-urls","app","unified"];
 const code=[];
 for(const id of files){
   let module=await read(id+".mjs");

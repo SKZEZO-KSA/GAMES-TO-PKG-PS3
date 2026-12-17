@@ -36,7 +36,7 @@ Convert compatible games to PS3 packages (.pkg) in your browser or on Windows.
 ### Compatibility notes
 
 - **PS1** — A supported multi-track CUE and its BIN files are combined into one PS1 Classics package. Keep the original track filenames.
-- **PS2** — The app selects a CONFIG automatically. Compatibility and graphics can vary by game and region.
+- **PS2** — The app selects a CONFIG automatically. The latest source build includes two formatted virtual memory cards. Back up existing saves before reinstalling. Compatibility and graphics can vary by game and region.
 - **PSP** — The package stores the ISO. It cannot launch the game directly from the XMB.
 - **Nintendo DS** — The bundled SalsaDS launcher opens the game from its installation folder. Each ROM gets a content-based installation ID. Use a decrypted NDS dump. Press **L2** to change the screen layout, **R2** for touch input, or **L3 + R3** to toggle performance statistics.
 

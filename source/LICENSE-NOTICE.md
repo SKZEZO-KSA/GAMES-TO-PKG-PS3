@@ -11,6 +11,8 @@ The clean source includes upstream/SalsaDS/7573890.zip, LICENSE, adapt.py and pa
 
 ## Additional material
 
+- PS2 Classics blank VME card template from the supplied PS3Tools PS2U10000 folder, gzip-compressed in blank-vmc.mjs. SHA-256 f522f4c4fd2c7888e68515a3b76a16d3897f16de9156e79d988c2c0c9dad8013. Distribution rights have not been established.
+
 - RetroXMB templates, prboom.wad, PS1 launcher/data, PS2 template, configuration files, keys and embedded artwork require separate rights checks. No Sony or Nintendo license is implied. External tools and user-selected games remain under their own terms.
 - Windows uses installed Edge or the default browser and .NET 10. See [Microsoft Edge terms](https://www.microsoft.com/edge/terms) and [.NET notices](https://github.com/dotnet/runtime/blob/main/THIRD-PARTY-NOTICES.TXT). Node.js is a build dependency.
 - Remote cover requests use GitHub and jsDelivr. Game names or serials are sent for matching. Image copyrights remain with the respective rights holders.

@@ -4,7 +4,7 @@ import {decodeArtwork,getArtwork,artChoices} from "./cover-urls.mjs";
 import {prepareRetroSelf} from "./retro-self.mjs";
 import {discTitles} from "./titles.mjs";
 import {pkg,cue,inspect} from "./core.mjs";
-import {preparePs2,makePs2Pkg} from "./ps2-build.mjs";
+import {preparePs2,makePs2Pkg,verifyPs2Cards} from "./ps2-build.mjs";
 import {buildDiscData} from "./disc-data.mjs";
 import {buildRetroPkg} from "./retro.mjs";
 import {loadPkgCrypto} from "./build-pkg.mjs";
@@ -260,6 +260,7 @@ async function convert(chosen,title,signal,status,meter,customIcon,customBackgro
       const bytes=await check.readEntry(executable);
       await prepareRetroSelf(new Blob([bytes]));
     }else if(chosen.mode==="ps2"){
+      await verifyPs2Cards(check);
       if(!find("USRDIR/CONFIG") || !find("USRDIR/ISO.BIN.ENC") || !find("USRDIR/ISO.BIN.EDAT"))throw Error("PS2 Classics");
     }else if(check.fields.CATEGORY!=="GD" || !find(mountPath.split("/").slice(4).join("/"))){
       throw Error("Disc path");

@@ -5,6 +5,7 @@
     <Nullable>enable</Nullable><AssemblyName>PS3DiscStudio</AssemblyName>
   </PropertyGroup>
   <ItemGroup>
+    <EmbeddedResource Include="../web/blank-vmc.mjs" LogicalName="PS3DiscStudio.BlankVmc" />
     <EmbeddedResource Include="..\web\ps2-configs.mjs" LogicalName="PS3DiscStudio.Configs" />
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
     <EmbeddedResource Include="..\web\ps2-defaults.mjs" LogicalName="PS3DiscStudio.Ps2Defaults" />

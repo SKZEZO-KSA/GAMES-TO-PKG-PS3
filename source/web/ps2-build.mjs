@@ -1,3 +1,4 @@
+import {blankVmc} from "./blank-vmc.mjs";
 import {disc,pkg} from "./core.mjs";
 import {buildDebugPkg} from "./build-pkg.mjs";
 import {ps2Defaults} from "./ps2-defaults.mjs";
@@ -102,6 +103,26 @@ export function editPs2Field(source,field,value) {
   return buf;
 }
 
+const cardNames=["USRDIR/SAVEDATA/SCEVMC0.VME","USRDIR/SAVEDATA/SCEVMC1.VME"];
+async function checkCard(data){
+  if(data.length!==8667136||hex(await digest("SHA-256",data))!=="f522f4c4fd2c7888e68515a3b76a16d3897f16de9156e79d988c2c0c9dad8013")throw Error("PS2 VMC integrity");
+}
+export async function verifyPs2Cards(parsed){
+  for(const name of cardNames){
+    const entries=parsed.entries.filter(e=>e.name===name);
+    if(entries.length!==1||entries[0].size!==8667136)throw Error(name);
+    await checkCard(await parsed.readEntry(entries[0]));
+  }
+}
+async function installCards(list){
+  const stream=new Blob([unbase64(blankVmc)]).stream().pipeThrough(new DecompressionStream("gzip"));
+  const bytes=new Uint8Array(await new Response(stream).arrayBuffer());
+  await checkCard(bytes);
+  const card=new Blob([bytes]);
+  list.set("USRDIR/SAVEDATA",null);
+  for(const name of cardNames)list.set(name,card);
+}
+
 export async function preparePs2(options) {
   const {template,image,icon,background,removeIcon,removeBackground} = options;
   const input=await disc(image);
@@ -146,6 +167,7 @@ export async function preparePs2(options) {
     list.set("USRDIR/CONFIG",config);
   }
   list.set("USRDIR",null);
+  await installCards(list);
   list.set("USRDIR/PS3DISC.JSON",new Blob([JSON.stringify({serial:input.serial,version:input.version})]));
   return {input,list,title};
 }

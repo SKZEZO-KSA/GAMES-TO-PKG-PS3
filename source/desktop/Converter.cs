@@ -234,6 +234,19 @@ internal static class Converter
         var values=document.RootElement;
         string id=values.GetProperty("contentId").GetString()!;
         var entries=values.GetProperty("entries");
+        using var cardResource=typeof(Converter).Assembly.GetManifestResourceStream("PS3DiscStudio.BlankVmc")
+            ?? throw new InvalidDataException("Missing blank PS2 VMC.");
+        using var cardReader=new StreamReader(cardResource);
+        string cardText=cardReader.ReadToEnd();
+        using var compressedCard=new MemoryStream(System.Convert.FromBase64String(cardText.Split('"')[1]));
+        using var gzip=new System.IO.Compression.GZipStream(compressedCard,System.IO.Compression.CompressionMode.Decompress);
+        var card=new byte[8667136];
+        gzip.ReadExactly(card);
+        if(gzip.ReadByte()!=-1 || System.Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(card))!="F522F4C4FD2C7888E68515A3B76A16D3897F16DE9156E79D988C2C0C9DAD8013")
+            throw new InvalidDataException("PS2 VMC integrity");
+        var saves=Directory.CreateDirectory(Path.Combine(root,"USRDIR","SAVEDATA"));
+        foreach(var slot in new[]{"SCEVMC0.VME","SCEVMC1.VME"})
+            File.WriteAllBytes(Path.Combine(saves.FullName,slot),card);
         Directory.CreateDirectory(Path.Combine(root,"USRDIR"));
         File.WriteAllBytes(key,values.GetProperty("key").GetBytesFromBase64());
         File.WriteAllBytes(Path.Combine(root,"PARAM.SFO"),entries.GetProperty("PARAM.SFO").GetBytesFromBase64());

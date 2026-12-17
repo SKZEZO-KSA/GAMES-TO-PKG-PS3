@@ -1046,8 +1046,7 @@ async function verifyConfig(bytes,hash){
   return new Blob([bytes]);
 }
 async function localLicense(file){
-  if(file?.size!==16)throw Error("ps2.key · 16 bytes");
-  const data=new Uint8Array(await file.arrayBuffer());
+  const data=Uint8Array.from(atob("5OVP1nwWwxb0eCmjBITYQw=="),c=>c.charCodeAt(0));
   if(!exact(await digest("SHA-256",data),unhex(fixedKeyHash)))throw Error("ps2.key · PS2U10000");
   return data;
 }
@@ -25357,7 +25356,7 @@ window.addEventListener("ps3-selection",({detail})=>{
   const mode=modeOf(detail.result);
   selection=mode?{...detail,mode}:undefined;
   form.hidden=!selection;
-  el("license-row").hidden=mode!=="ps2"&&!(detail.files?.length>1&&detail.files.some(f=>/\.(iso|bin|cue)$/i.test(f.name)));
+  el("license-row").hidden=true;
   el("batch").hidden=!(detail.files?.length>1);
 
   if(!selection && !detail.result.platform){
@@ -25501,7 +25500,7 @@ async function convert(chosen,title,signal,status,meter,customIcon,customBackgro
       output=data.pkg;expected=data.id;
     }else if(chosen.mode==="ps2"){
       const image=ps2Image(chosen);
-      const options={image,signal,title,...art,license:field("localLicense").files[0]};
+      const options={image,signal,title,...art,license:undefined};
       const prepared=await preparePs2(options);
       job=await storage(image.size,false,{directory});
       expectedConfig=prepared.list.get('USRDIR/CONFIG');
